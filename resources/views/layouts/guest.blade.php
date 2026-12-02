@@ -14,15 +14,14 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="font-sans text-gray-900 antialiased" style="background:#f4f6fb;">
+        <div class="min-h-screen flex flex-col justify-center items-center px-4 py-8" style="background:#f4f6fb;">
+            <div style="text-align:center; margin-bottom:18px;">
+                <a href="/" style="color:#0B2447; text-decoration:none; font-weight:700; font-size:24px;">Mini-Boutique</a>
+                <div style="color:#5b6472; font-size:13px; margin-top:4px;">Espace administrateur</div>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full bg-white shadow-md overflow-hidden" style="max-width:430px; border-radius:12px; padding:28px 24px;">
                 {{ $slot }}
             </div>
         </div>
