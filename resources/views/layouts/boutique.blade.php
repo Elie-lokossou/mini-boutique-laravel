@@ -10,8 +10,13 @@
         * { box-sizing: border-box; }
         body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f4f6fb; color: #1f2430; }
         header { background: #0B2447; color: #fff; padding: 16px 24px; }
-        header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
-        header span { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
+        .entete { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .marque { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
+        .marque span { display: block; font-size: 13px; font-weight: 400; opacity: .8; margin-top: 2px; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        nav a, nav button { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 13px; background: transparent; cursor: pointer; }
+        nav a.principal { background: #fff; color: #0B2447; border-color: #fff; }
+        nav form { margin: 0; }
         main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
         h1 { font-size: 24px; margin: 8px 0 20px; }
         .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -32,8 +37,24 @@
 </head>
 <body>
     <header>
-        <a href="{{ route('produits.index') }}">🛍️ Mini-Boutique</a>
-        <span>Le projet pratique de l'exposé Laravel — catalogue des produits</span>
+        <div class="entete">
+            <a class="marque" href="{{ route('produits.index') }}">Mini-Boutique
+                <span>Catalogue des produits</span>
+            </a>
+            <nav>
+                <a href="{{ route('produits.index') }}">Catalogue</a>
+                @auth
+                    <a href="{{ route('dashboard') }}">Tableau de bord</a>
+                    <a class="principal" href="{{ route('admin.produits.index') }}">Gérer les produits</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Se déconnecter</button>
+                    </form>
+                @else
+                    <a class="principal" href="{{ route('login') }}">Connexion admin</a>
+                @endauth
+            </nav>
+        </div>
     </header>
 
     <main>
